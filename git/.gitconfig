@@ -17,17 +17,16 @@
 
 [diff]
   colorMoved = default
-  # tool = delta
-  tool = icdiff
+  tool = delta
 
 [difftool]
   prompt = false
 
 [difftool "delta"]
-  cmd = /opt/homebrew/bin/delta --line-numbers $LOCAL $REMOTE
+  cmd = delta --line-numbers $LOCAL $REMOTE
 
 [difftool "icdiff"]
-  cmd = /opt/homebrew/bin/icdiff --line-numbers $LOCAL $REMOTE
+  cmd = icdiff --line-numbers $LOCAL $REMOTE
 
 [fetch]
   prune = true

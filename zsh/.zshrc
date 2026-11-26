@@ -39,7 +39,7 @@ preexec() { echo -ne '\e[5 q'; }
 # Functions
 todo() { cat ~/note:todo; }
 gdf() { git diff "$@" | less; }
-folder_sizes() { du -d 1 -h | gsort -hr; }
+folder_sizes() { du -d 1 -h | sort -hr; }
 precmd() {
   if [ "$(id -u)" -ne 0 ]; then
     echo "$(date "+%Y-%m-%d.%H:%M:%S") $(pwd) $(history | tail -n 1)" >>! ~/Logs/zsh-history-$(date "+%Y-%m-%d").log

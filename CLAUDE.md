@@ -80,7 +80,7 @@ Plugin files under `lua/plugins/`:
 
 ## Git Config Highlights
 
-- **Pager/diff**: `delta` with side-by-side and line numbers; `icdiff` as difftool
+- **Pager/diff**: `delta` with side-by-side and line numbers; `delta` also as difftool (an `icdiff` difftool is defined but not installed)
 - **Merge**: fugitive (`nvim -f -c "Gdiffsplit!" "$MERGED"`)
 - **rerere**: enabled (remembers conflict resolutions)
 - **Aliases**: `noop` = amend without edit, `noop-push` = amend + force push
