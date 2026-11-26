@@ -93,6 +93,9 @@ Plugin files under `lua/plugins/`:
 - **Splits**: `|` horizontal, `-` vertical (both open in current path)
 - **Sessionizer**: `prefix + f` opens `tmux-sessionizer` script; `prefix + i` opens cht.sh lookup
 - **Lazygit popup**: `C-g` (no prefix needed)
+- **Mouse in Ghostty**: with `mouse on`, Ghostty sends every click to tmux (ctrl+click
+  arrives as a ctrl-modified left click, not a right click). Only Shift bypasses tmux, so
+  use shift+drag / shift+right-click for Ghostty's own selection and copy-or-paste
 - **Status bar**: top-positioned, 3-second refresh, Nerd Font icons
 - **Passthrough**: `allow-passthrough on` and `extended-keys on` for Claude Code notifications
 
