@@ -16,10 +16,10 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/). E
 ./install.sh -i
 
 # Apply a single package manually
-stow aliases          # or: bin git nvim psql ripgrep tmux wezterm zsh
+stow aliases          # or: bin ghostty git nvim psql ripgrep tmux wezterm zsh
 ```
 
-The full stow invocation (from `install.sh`): `stow aliases bin git nvim psql ripgrep tmux wezterm zsh`
+The full stow invocation (from `install.sh`): `stow aliases bin ghostty git nvim psql ripgrep tmux wezterm zsh`
 
 `install.sh` runs `mkdir -p "$HOME/.local"` before stowing. `~/.local` must pre-exist so
 stow's tree-folding collapses at `~/.local/scripts` (a symlink to
@@ -84,3 +84,14 @@ Plugin files under `lua/plugins/`:
 - **Lazygit popup**: `C-g` (no prefix needed)
 - **Status bar**: top-positioned, 3-second refresh, Nerd Font icons
 - **Passthrough**: `allow-passthrough on` and `extended-keys on` for Claude Code notifications
+
+## Ghostty Config Highlights (`ghostty/.config/ghostty/config`)
+
+- **Font/colors**: Hack Nerd Font Mono 12, Nord palette (ported from the old iTerm2 profile)
+- **Copy/paste**: `copy-on-select = clipboard` (selection goes to the system clipboard);
+  right-click (or ctrl+click) copies a selection or pastes. Inside tmux/nvim, which
+  capture the mouse, hold **Shift** to select
+- **Shell integration**: `no-cursor` so zsh's vi-mode hooks own the cursor shape;
+  `ssh-env` sends `TERM=xterm-256color` over SSH instead of installing terminfo on
+  servers. Shell integration is injected automatically, so `.zshrc` sources nothing
+- **Quick terminal**: global `ctrl+backtick` drops a terminal from the top edge

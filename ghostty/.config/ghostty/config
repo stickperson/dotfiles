@@ -1,0 +1,78 @@
+# Ghostty config, generated from iTerm2 profile "Default"
+# (~/Library/Preferences/com.googlecode.iterm2.plist)
+
+# Font: iTerm2 used "HackNFM-Regular 12" (Hack Nerd Font Mono)
+font-family = "Hack Nerd Font Mono"
+font-size = 12
+
+# Colors: Nord theme, as set in the iTerm2 profile
+background = 2e3440
+foreground = d8dee9
+cursor-color = eceff4
+cursor-text = 282828
+selection-background = eceff4
+selection-foreground = 4c566a
+bold-color = ffffff
+
+palette = 0=#3b4252
+palette = 1=#bf616a
+palette = 2=#a3be8c
+palette = 3=#ebcb8b
+palette = 4=#81a1c1
+palette = 5=#b48ead
+palette = 6=#88c0d0
+palette = 7=#e5e9f0
+palette = 8=#4c566a
+palette = 9=#bf616a
+palette = 10=#a3be8c
+palette = 11=#ebcb8b
+palette = 12=#81a1c1
+palette = 13=#b48ead
+palette = 14=#8fbcbb
+palette = 15=#eceff4
+
+# Window
+window-width = 80
+window-height = 25
+window-padding-x = 25
+window-padding-y = 25
+background-opacity = 1
+
+# Cursor: iTerm2 had blinking off
+cursor-style = block
+cursor-style-blink = false
+
+# Scrollback: iTerm2 had 1000 lines (Ghostty takes bytes, so this is a rough equivalent)
+scrollback-limit = 10000000
+
+# Keys: left Option sends Esc+ (iTerm2 "Option Key Sends: Esc+"), right Option is normal
+macos-option-as-alt = left
+
+# Clipboard: iTerm2 had "Allow clipboard access" on
+clipboard-read = allow
+clipboard-write = allow
+
+# Shell and directory
+working-directory = /Users/joe
+
+# Bell: iTerm2 had visual bell on
+bell-features = attention
+
+# Quick terminal: drop from the top edge, hide when focus moves away (like iTerm2's hotkey window)
+quick-terminal-position = top
+quick-terminal-autohide = true
+# No slide animation; the panel appears and disappears instantly
+quick-terminal-animation-duration = 0
+
+# Global hotkey: ctrl+backtick toggles the quick terminal from any app
+# (needs Accessibility permission in System Settings)
+keybind = global:ctrl+grave_accent=toggle_visibility
+
+
+
+copy-on-select = clipboard
+right-click-action = copy-or-paste
+
+# Shell integration: leave cursor shape to zsh's vi-mode hooks (.zshrc), and
+# use TERM=xterm-256color over SSH instead of installing terminfo on servers
+shell-integration-features = no-cursor,ssh-env

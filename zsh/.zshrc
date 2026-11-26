@@ -72,5 +72,3 @@ source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/d
 autoload -U edit-command-line
 zle -N edit-command-line
 bindkey '^xe' edit-command-line
-
-export ITERM_ENABLE_SHELL_INTEGRATION_WITH_TMUX=YES

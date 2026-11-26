@@ -57,4 +57,4 @@ fi
 # symlinking ~/.local itself, which would capture bin/ share/ state/
 mkdir -p "$HOME/.local"
 
-stow aliases bin git nvim psql ripgrep tmux wezterm zsh
+stow aliases bin ghostty git nvim psql ripgrep tmux wezterm zsh
