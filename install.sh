@@ -56,5 +56,8 @@ fi
 # ~/.local must pre-exist so stow folds at scripts/ rather than
 # symlinking ~/.local itself, which would capture bin/ share/ state/
 mkdir -p "$HOME/.local"
+# Same for ~/.zsh: stow links the files inside it rather than the directory,
+# so the machine-local ~/.zsh/work.zsh stays out of the repo
+mkdir -p "$HOME/.zsh"
 
 stow aliases bin ghostty git nvim psql ripgrep tmux wezterm zsh

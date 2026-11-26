@@ -1,3 +1,4 @@
+coreutils
 fd
 fzf
 gh

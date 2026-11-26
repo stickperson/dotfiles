@@ -24,7 +24,8 @@ The full stow invocation (from `install.sh`): `stow aliases bin ghostty git nvim
 `install.sh` runs `mkdir -p "$HOME/.local"` before stowing. `~/.local` must pre-exist so
 stow's tree-folding collapses at `~/.local/scripts` (a symlink to
 `bin/.local/scripts`) instead of symlinking `~/.local` itself, which would capture the
-unmanaged `~/.local/{bin,share,state}` directories into the repo.
+unmanaged `~/.local/{bin,share,state}` directories into the repo. It pre-creates
+`~/.zsh` for the same reason, so the machine-local `~/.zsh/work.zsh` stays out of the repo.
 
 ## Stow Package Structure
 
@@ -57,13 +58,23 @@ Plugin files under `lua/plugins/`:
 - **Flash motions**: `s` jumps word-start only (`\<` prefix); `S` treesitter select
 - **LSP navigation**: `gd` definition, `gr` references, `K` hover — all via snacks picker
 - **Copilot**: accept with `<C-p>` (not Tab, which is reserved for completion)
-- **Work overrides**: `lua/work.lua` and `~/.zsh/work` are sourced if present; `~/.gitconfig_custom` and `~/.gitconfig_personal` are included conditionally
+- **Work overrides**: `lua/work.lua` and `~/.zsh/work.zsh` are sourced if present; `~/.gitconfig_custom` and `~/.gitconfig_personal` are included conditionally
 
 ## Zsh Setup
 
 - **Shell**: oh-my-zsh with `cloud` theme, vi mode enabled
 - **Plugins**: git, zsh-autosuggestions, docker-compose, gh, aws, macos
-- **Extra sources**: `~/.aliases`, `~/.zsh/functions`, `~/.zsh/work` (optional)
+- **Extra sources**: `~/.aliases`, `~/.zsh/functions`, `~/.zsh/work.zsh` (optional, untracked; machine-local settings)
+- **PATH**: defined once in `~/.zsh/path` and sourced twice — from `.zshenv` (so
+  non-interactive shells get it) and again from `.zprofile`, because macOS's
+  `/etc/zprofile` runs `path_helper` between them and hoists the system dirs to the
+  front. `typeset -aU path` keeps the leftmost copy, so re-sourcing restores order.
+  Homebrew coreutils' `gnubin` leads the list, giving GNU `ls`/`date`/`sort` their
+  normal names; the same file puts `gnuman` on `MANPATH` (trailing `:` so man still
+  searches its defaults) and exports it, since zsh's `manpath` tie does not export.
+  The file exports `DOTFILES_PATH_SET`, and `.zshenv` skips it when that is set, so
+  nested shells (tmux panes, nvim `:terminal`, `zsh -c`) inherit PATH rather than
+  pushing nvm/virtualenv dirs back behind `/opt/homebrew/bin`
 - **Tools loaded lazily**: `nvm` (via `nvminit` function), `fzf`, `z` (directory jumping)
 - **History**: logged to `~/Logs/zsh-history-YYYY-MM-DD.log` via `precmd`
 

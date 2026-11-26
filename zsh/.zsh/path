@@ -1,0 +1,35 @@
+# PATH — deduplicate automatically, keeping the leftmost copy of each entry.
+#
+# Sourced from .zshenv (so scripts and non-interactive shells get it) and again
+# from .zprofile, because macOS's /etc/zprofile runs path_helper between the two
+# and hoists the system dirs to the front. Re-sourcing restores this order.
+#
+# DOTFILES_PATH_SET (exported at the end) makes .zshenv skip this file in nested
+# shells, which inherit the parent's PATH. .zprofile always sources it, since
+# path_helper runs in every login shell.
+typeset -aU path
+path=(
+  # GNU coreutils under their normal names (must precede /usr/bin)
+  /opt/homebrew/opt/coreutils/libexec/gnubin
+  /opt/homebrew/bin
+  $HOME/.local/bin
+  $HOME/.local/scripts
+  $HOME/bin
+  /Applications/Postgres.app/Contents/Versions/latest/bin
+  /usr/local/go/bin
+  /opt/homebrew/opt/openssl/bin
+  $path
+)
+
+# GNU man pages for the coreutils above, so `man ls` matches the `ls` on PATH.
+# The empty trailing element leaves MANPATH ending in ":", which tells man to
+# search its own default path as well.
+typeset -aU manpath
+manpath=(
+  /opt/homebrew/opt/coreutils/libexec/gnuman
+  $manpath
+  ''
+)
+export MANPATH
+
+export DOTFILES_PATH_SET=1

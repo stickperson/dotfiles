@@ -18,6 +18,8 @@ alias main_latest='git checkout main && git pull origin main && remove_branches'
 alias htop='sudo htop'
 alias l='less'
 alias lg='lazygit'
+# oh-my-zsh sets `ls -G` for BSD ls; under GNU coreutils -G means --no-group
+alias ls='ls --color=auto'
 alias ll='ls -lah'
 alias opem='open'
 alias pg='ping google.com'
