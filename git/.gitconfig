@@ -6,9 +6,6 @@
   editor = nvim
   pager = delta
 
-[credential]
-  helper = osxkeychain
-
 [delta]
   light = false      # set to true if you're in a terminal w/ a light background color (e.g. the default macOS terminal)
   line-numbers = true
@@ -60,7 +57,7 @@
   email = joe.meissler@gmail.com
 
 [include]
-  path = /Users/jmeissler/.gitconfig_custom
+  path = ~/.gitconfig_custom
 
 # For any git directory in the ~/projects/personal folder, include this custom file
 [includeIf "gitdir:~/projects/personal"]
