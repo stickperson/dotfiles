@@ -47,7 +47,14 @@ precmd() {
 }
 
 # fzf
-source <(fzf --zsh)
+if fzf --zsh &>/dev/null; then
+  source <(fzf --zsh)
+else
+  # fzf < 0.48 (e.g. Debian/Ubuntu apt) has no --zsh; use the packaged scripts
+  for f in /usr/share/doc/fzf/examples/{key-bindings,completion}.zsh; do
+    [[ -r $f ]] && source "$f"
+  done
+fi
 
 # Completions
 fpath+=${ZDOTDIR:-~}/.zsh_functions
