@@ -1,0 +1,16 @@
+bat
+fd-find
+fzf
+gh
+git-delta
+golang-go
+htop
+jq
+npm
+ripgrep
+stow
+tmux
+tree-sitter-cli
+wget
+zsh
+zsh-syntax-highlighting

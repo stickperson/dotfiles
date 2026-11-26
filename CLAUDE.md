@@ -9,7 +9,7 @@ Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/). E
 ## Installation
 
 ```bash
-# Install packages + apply dotfiles (macOS only for packages)
+# Install packages + apply dotfiles (brew.txt/brew_casks.txt on macOS, apt.txt on apt-based Linux)
 ./install.sh
 
 # Apply dotfiles only (no package installation)

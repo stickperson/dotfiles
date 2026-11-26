@@ -43,8 +43,12 @@ if [[ "${1}" != "-i" ]]; then
     defaults write NSGlobalDomain KeyRepeat -int 1
     defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
+  elif command -v apt-get &>/dev/null; then
+    sudo apt-get update
+    # shellcheck disable=SC2046
+    sudo apt-get install -y $(cat apt.txt)
   else
-    echo "Packages are only included for OSX"
+    echo "Packages are only included for macOS and apt-based Linux"
   fi
 fi
 
